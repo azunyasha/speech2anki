@@ -1,0 +1,17 @@
+[
+  {"lemma": "日本語", "reading": "ニホンゴ", "pos": "名詞", "gloss_en": "Japanese (language)"},
+  {"lemma": "話す", "reading": "ハナス", "pos": "動詞", "gloss_en": "to talk; to speak"},
+  {"lemma": "聞く", "reading": "キク", "pos": "動詞", "gloss_en": "to hear; to listen"},
+  {"lemma": "勉強", "reading": "ベンキョウ", "pos": "名詞", "gloss_en": "study; diligence"},
+  {"lemma": "今日", "reading": "キョウ", "pos": "名詞", "gloss_en": "today"},
+  {"lemma": "食べる", "reading": "タベル", "pos": "動詞", "gloss_en": "to eat"},
+  {"lemma": "水", "reading": "ミズ", "pos": "名詞", "gloss_en": "water"},
+  {"lemma": "学校", "reading": "ガッコウ", "pos": "名詞", "gloss_en": "school"},
+  {"lemma": "先生", "reading": "センセイ", "pos": "名詞", "gloss_en": "teacher; master"},
+  {"lemma": "学生", "reading": "ガクセイ", "pos": "名詞", "gloss_en": "student"},
+  {"lemma": "言葉", "reading": "コトバ", "pos": "名詞", "gloss_en": "word; language"},
+  {"lemma": "覚える", "reading": "オボエル", "pos": "動詞", "gloss_en": "to memorize; to remember"},
+  {"lemma": "難しい", "reading": "ムズカシイ", "pos": "形容詞", "gloss_en": "difficult"},
+  {"lemma": "簡単", "reading": "カンタン", "pos": "名詞", "gloss_en": "simple; easy"},
+  {"lemma": "時間", "reading": "ジカン", "pos": "名詞", "gloss_en": "time; hour"}
+]

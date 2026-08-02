@@ -1,0 +1,28 @@
+site_name: speech2anki
+site_description: Turn spoken Japanese into Anki decks — completely offline.
+repo_url: https://github.com/azunyasha/speech2anki
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Architecture: architecture.md
+  - CLI: cli.md
+  - GUI: gui.md
+  - Roadmap: roadmap.md
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+  - toc:
+      permalink: true

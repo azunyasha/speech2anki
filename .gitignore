@@ -1,0 +1,64 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Testing / typing / coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local runtime data
+*.db
+*.sqlite
+*.sqlite3
+*.apkg
+*.wav
+*.mp3
+*.mp4
+*.mkv
+*.flac
+*.ogg
+*.avi
+!tests/fixtures/**
+!examples/**
+
+# Secrets / local config overrides
+.env
+.env.*
+*.local.toml
+
+# MkDocs
+site/
+
+# Models / downloads (never commit)
+.cache/
+models/
+
+# OS
+Desktop.ini

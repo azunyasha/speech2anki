@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an idea for speech2anki
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: checkboxes
+    id: offline
+    attributes:
+      label: Constraints
+      options:
+        - label: This feature can work fully offline after install
+          required: false
+        - label: This fits the modular pipeline (Protocol backends)
+          required: false

@@ -1,0 +1,147 @@
+[project]
+name = "speech2anki"
+version = "0.1.0"
+description = "Turn spoken Japanese into Anki decks — completely offline."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "azunyasha" }]
+keywords = ["anki", "japanese", "asr", "whisper", "vocabulary", "offline"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+    "Typing :: Typed",
+]
+dependencies = [
+    "typer>=0.15.0",
+    "rich>=13.9.0",
+    "tqdm>=4.67.0",
+    "platformdirs>=4.3.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "faster-whisper>=1.1.0",
+    "yt-dlp>=2024.12.0",
+    "sudachipy>=0.6.8",
+    "sudachidict-core>=20241021",
+    "genanki>=0.13.1",
+    "httpx>=0.28.0",
+    "PySide6>=6.8.0",
+]
+
+[project.optional-dependencies]
+mecab = ["fugashi>=1.3.0", "unidic-lite>=1.0.8"]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "black>=24.10.0",
+    "mypy>=1.13.0",
+    "pre-commit>=4.0.0",
+    "types-tqdm>=4.67.0",
+]
+docs = [
+    "mkdocs>=1.6.0",
+    "mkdocs-material>=9.5.0",
+]
+
+[project.scripts]
+speech2anki = "speech2anki.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/azunyasha/speech2anki"
+Documentation = "https://github.com/azunyasha/speech2anki#readme"
+Repository = "https://github.com/azunyasha/speech2anki"
+Issues = "https://github.com/azunyasha/speech2anki/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/speech2anki",
+  "scripts",
+  "examples",
+  "docs",
+  "tests",
+  "README.md",
+  "LICENSE",
+  "CONTRIBUTING.md",
+  "mkdocs.yml",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "black>=24.10.0",
+    "mypy>=1.13.0",
+    "pre-commit>=4.0.0",
+    "types-tqdm>=4.67.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+    "RUF",
+]
+ignore = ["E501", "RUF001", "RUF003"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["speech2anki"]
+
+[tool.black]
+target-version = ["py312"]
+line-length = 88
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+mypy_path = "src"
+packages = ["speech2anki"]
+
+[[tool.mypy.overrides]]
+module = [
+    "faster_whisper.*",
+    "ctranslate2.*",
+    "genanki.*",
+    "sudachipy.*",
+    "fugashi.*",
+    "yt_dlp.*",
+    "PySide6.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+markers = [
+    "integration: integration tests (may need optional deps)",
+    "slow: slow tests",
+]
